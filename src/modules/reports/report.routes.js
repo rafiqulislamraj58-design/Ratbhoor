@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { requireSession } from "../../middlewares/sessionAuth.js";
+import { requireAdminKey } from "../../middlewares/adminAuth.js";
+import { reportLimiter, adminActionLimiter } from "../../middlewares/rateLimiters.js";
+import { createReport, listReports, updateReportStatus, moderateReport } from "./report.controller.js";
+const router = Router();
+router.post("/", requireSession, reportLimiter, createReport);
+router.get("/", requireAdminKey, adminActionLimiter, listReports);
+router.post("/:id/action", requireAdminKey, adminActionLimiter, moderateReport);
+router.patch("/:id/status", requireAdminKey, adminActionLimiter, updateReportStatus);
+export default router;
